@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Datenbanken | AbiQuiz</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-color: #f72585;
+        }
+
+        .card::before {
+            background: var(--accent-color);
+        }
+
+        .card-tag {
+            color: var(--accent-color);
+        }
+
+        .quiz-header h1 {
+            color: var(--accent-color);
+        }
+
+        .show-answer-btn {
+            color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body data-topic="4">
+    <div class="glow-bg"></div>
+
+    <main class="container" style="padding-top: 3rem;">
+        <header class="app-header" style="padding-top: 0; padding-bottom: 2rem;">
+            <div class="header-inner">
+                <div class="branding">
+                    <i class="ph-fill ph-student"></i>
+                    <h1>Abi<span>Quiz</span></h1>
+                </div>
+
+                <nav class="global-nav">
+                    <a href="index.html" class="nav-link active">
+                        <i class="ph-fill ph-cards"></i>
+                        <span>Themen & Quiz</span>
+                    </a>
+                    <a href="mindmap.html" class="nav-link">
+                        <i class="ph-fill ph-share-network"></i>
+                        <span>Visuelle Mindmap</span>
+                    </a>
+                    <a href="analyse.html" class="nav-link">
+                        <i class="ph-fill ph-list-magnifying-glass"></i>
+                        <span>Detailanalyse</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2rem;">
+            <div class="score-badge" style="color: #f72585; border-color: rgba(247, 37, 133, 0.3);">
+                <i class="ph-fill ph-trophy"></i>
+                <span id="topic-score">0 / 0</span>
+            </div>
+        </div>
+
+        <header class="quiz-header">
+            <h1>Datenbanken</h1>
+            <p>ERM, SQL DDL & DML, SELECT-Abfragen</p>
+        </header>
+
+        <div class="intro-box">
+            <i class="ph-fill ph-lightbulb"></i>
+            <p>Tipp: Versuch die Frage erst im Kopf zu beantworten, bevor du eine Option wählst. Klicke die richtige
+                Antwort an!</p>
+        </div>
+
+        <div id="quiz-progress" class="quiz-progress-container" style="display: none;">
+            <div class="quiz-progress-text">
+                <span id="progress-label">Frage 1 von X</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div id="progress-fill" class="quiz-progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="flashcards">
+
+            <!-- ERM -->
+            <div class="card" id="q_4_1">
+                <span class="card-tag">ERM Grundlagen</span>
+                <div class="card-question">Welche Aussage über Primär- und Fremdschlüssel ist korrekt?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Sie sind Namen für SQL Server und
+                        Clients.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Primärschlüssel
+                        identifizieren Zeilen eindeutig; Fremdschlüssel stellen Beziehungen her.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Primärschlüssel dürfen mehrfach vorkommen,
+                        Fremdschlüssel nur einmal.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Fremdschlüssel gibt es nur in NoSQL
+                        Datenbanken.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Primärschlüssel:</strong> Ein eindeutiges Attribut, das jeden Datensatz einer Tabelle
+                        zweifelsfrei identifiziert (darf nicht NULL sein). Im ERM wird er unterstrichen.<br>
+                        <strong>Fremdschlüssel:</strong> Ein Attribut, das auf den Primärschlüssel einer ANDEREN Tabelle
+                        verweist. Dadurch wird die referentielle Integrität, also die Verbindung zwischen den Tabellen,
+                        sichergestellt.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_2">
+                <span class="card-tag">ERM Kardinalitäten</span>
+                <div class="card-question">Welches Beispiel repräsentiert typischerweise eine M:N (Mehrere-zu-Mehreren)
+                    Beziehung?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Mutter ↔ Kind (biologisch)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Auto ↔ Lenkrad</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Schüler ↔ Fach
+                        (belegt)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Land ↔ Hauptstadt</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>1:N (Eins-zu-Mehreren):</strong> Arzt → Fachabteilung (Ein Arzt ist in einer Abteilung,
+                        aber eine Abteilung hat viele Ärzte).<br>
+                        <strong>M:N (Mehrere-zu-Mehreren):</strong> Schüler ↔ Fach (Ein Schüler belegt viele Fächer, ein
+                        Fach wird von vielen Schülern belegt). Bei M:N entsteht im relationalen Modell zwingend eine
+                        Verbindungstabelle.
+                    </p>
+                </div>
+            </div>
+
+            <!-- SQL DDL -->
+            <div class="card" id="q_4_3">
+                <span class="card-tag">SQL DDL</span>
+                <div class="card-question">Mit welchem Befehl fügst du einer bestehenden Tabelle 'Arzt' die Spalte
+                    'Titel' als Text hinzu?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">INSERT INTO Arzt COLUMN Titel
+                        VARCHAR;</button>
+                    <button class="option-btn" onclick="selectOption(this)">UPDATE TABLE Arzt ADD Titel TEXT;</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">ALTER TABLE Arzt ADD
+                        COLUMN Titel VARCHAR(10);</button>
+                    <button class="option-btn" onclick="selectOption(this)">MODIFY Arzt SET COLUMN = Titel;</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>ALTER TABLE Arzt ADD COLUMN Titel VARCHAR(10);</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_4">
+                <span class="card-tag">SQL DDL</span>
+                <div class="card-question">Mit welchem Code erstellst du die Tabelle Arzt mit ArztNr als
+                    Primärschlüssel?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">MAKE Arzt { ArztNr PRIMARY, Name };</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">CREATE TABLE Arzt
+                        (ArztNr INT PRIMARY KEY, Name VARCHAR(50));</button>
+                    <button class="option-btn" onclick="selectOption(this)">NEW TABLE Arzt (ArztNr KEY, Name
+                        TEXT);</button>
+                    <button class="option-btn" onclick="selectOption(this)">BUILD TABLE Arzt [ ArztNr ID, Name VARCHAR
+                        ];</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>CREATE TABLE Arzt (
+  ArztNr INT PRIMARY KEY,
+  Name VARCHAR(50),
+  Email VARCHAR(100)
+);</code></pre>
+                </div>
+            </div>
+
+            <!-- SQL DML -->
+            <div class="card" id="q_4_5">
+                <span class="card-tag">SQL DML (Einfügen)</span>
+                <div class="card-question">Wie fügst du der 'patient' Tabelle einen neuen Eintrag hinzu?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">INSERT INTO patient (id,
+                        name) VALUES (1, 'Meier');</button>
+                    <button class="option-btn" onclick="selectOption(this)">ADD INTO patient id=1,
+                        name='Meier';</button>
+                    <button class="option-btn" onclick="selectOption(this)">UPDATE patient INSERT (1, 'Meier');</button>
+                    <button class="option-btn" onclick="selectOption(this)">PUSH TO patient (id: 1, name:
+                        'Meier');</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>INSERT INTO patient (p_id, nachname, geburtsdatum)
+VALUES (1, 'Meier', '2000-10-05');</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_6">
+                <span class="card-tag">SQL DML (Ändern)</span>
+                <div class="card-question">Wie lautet der Befehl, um das Gehalt von 'Calogero' auf 3100 zu setzen?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">CHANGE mitarbeiter Bruttogehalt = 3100 FOR
+                        Name = 'Calogero';</button>
+                    <button class="option-btn" onclick="selectOption(this)">MODIFY mitarbeiter VALUES (3100) WHERE Name
+                        = 'Calogero';</button>
+                    <button class="option-btn" onclick="selectOption(this)">ALTER mitarbeiter SET Bruttogehalt = 3100
+                        WHERE Name = 'Calogero';</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">UPDATE mitarbeiter SET
+                        Bruttogehalt = 3100 WHERE Name = 'Calogero';</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>UPDATE mitarbeiter SET Bruttogehalt = 3100
+WHERE Name = 'Calogero';</code></pre>
+                    <p><em>Wichtig:</em> Ohne das <code>WHERE</code> würde das Gehalt ALLER Mitarbeiter geändert werden!
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_7">
+                <span class="card-tag">SQL DML (Löschen)</span>
+                <div class="card-question">Lösche den Datensatz des Mitarbeiters 'Hasenbein'.</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">DELETE FROM mitarbeiter
+                        WHERE Name = 'Hasenbein';</button>
+                    <button class="option-btn" onclick="selectOption(this)">REMOVE mitarbeiter IF Name =
+                        'Hasenbein';</button>
+                    <button class="option-btn" onclick="selectOption(this)">DROP FROM mitarbeiter WHERE Name =
+                        'Hasenbein';</button>
+                    <button class="option-btn" onclick="selectOption(this)">ERASE mitarbeiter.Name =
+                        'Hasenbein';</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>DELETE FROM mitarbeiter WHERE Name = 'Hasenbein';</code></pre>
+                </div>
+            </div>
+
+            <!-- SELECT & JOIN -->
+            <div class="card" id="q_4_8">
+                <span class="card-tag">SQL JOIN</span>
+                <div class="card-question">Wie verknüpft man in einer Abfrage die Tabelle Arzt (a) mit Fachabteilung (f)
+                    korrekt?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">SELECT ... FROM Arzt a LINK Fachabteilung
+                        f;</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">SELECT ... FROM Arzt a
+                        JOIN Fachabteilung f ON a.Id = f.A_Id;</button>
+                    <button class="option-btn" onclick="selectOption(this)">SELECT ... FROM Arzt + Fachabteilung WHERE
+                        a.Id == f.A_Id;</button>
+                    <button class="option-btn" onclick="selectOption(this)">SELECT ... FROM Arzt a MERGE Fachabteilung
+                        f;</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>SELECT a.Name, a.Vorname, f.Bezeichnung
+FROM Arzt a
+JOIN Fachabteilung f ON a.Fachabteilung = f.Abt_ID;</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_9">
+                <span class="card-tag">Normalisierung</span>
+                <div class="card-question">Was versteht man unter Redundanz in einer Datenbank?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Das Löschen von wichtigen Daten.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Die mehrfache
+                        Speicherung gleicher Informationen (Inkonsistenzgefahr).</button>
+                    <button class="option-btn" onclick="selectOption(this)">Die Verschlüsselung von
+                        Passwörtern.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Das Erstellen von Sicherheitskopien
+                        (Backups).</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Redundanz</strong> bedeutet, dass Informationen doppelt vorhanden sind. Dies führt zu
+                        unnötigem Speicherverbrauch und der Gefahr von <strong>Inkonsistenzen</strong> (Widersprüchen)
+                        bei Änderungen.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_10">
+                <span class="card-tag">SQL Sicherheit</span>
+                <div class="card-question">Was passiert, wenn man bei einem <code>DELETE</code> oder <code>UPDATE</code>
+                    die <code>WHERE</code>-Klausel vergisst?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Der Befehl wird wegen eines Syntaxfehlers
+                        abgebrochen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es passiert gar nichts, da WHERE Pflicht
+                        ist.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Der Befehl wird auf ALLE
+                        Datensätze der Tabelle angewendet (Datenverlust!).</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es wird nur der erste Datensatz
+                        geändert/gelöscht.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Ohne <strong>WHERE</strong>-Bedingung gibt es keine Einschränkung. Ein
+                        <code>DELETE FROM kunden;</code> löscht somit alle Kunden aus der Tabelle!
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_11">
+                <span class="card-tag">Datenmodellierung</span>
+                <div class="card-question">Wann benötigt man einen zusammengesetzten Primärschlüssel?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Wenn die Tabelle mehr als 100 Spalten
+                        hat.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Oft in
+                        Verbindungstabellen bei M:N-Beziehungen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Wenn man Daten verschlüsseln
+                        möchte.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Nur wenn die Datenbank im Internet
+                        steht.</button>
+                </div>
+                <div class="card-answer">
+                    <p>In einer Verbindungstabelle (z.B. <code>belegt</code> zwischen Schüler und Fach) bilden die
+                        beiden Fremdschlüssel zusammen oft den <strong>zusammengesetzten Primärschlüssel</strong>.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_4_12">
+                <span class="card-tag">SQL JOIN</span>
+                <div class="card-question">Was bewirkt ein <code>JOIN</code> in einer SQL-Abfrage?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Er verknüpft Daten aus
+                        zwei oder mehr Tabellen über gemeinsame Spalten.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Er löscht Duplikate aus der
+                        Ergebnismenge.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Er sortiert die Daten alphabetisch.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Er erstellt eine neue, leere
+                        Tabelle.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Mit einem <strong>JOIN</strong> (meist INNER JOIN) werden Tabellen anhand einer Beziehung (z.B.
+                        <code>ON a.id = b.a_id</code>) zusammengespielt.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

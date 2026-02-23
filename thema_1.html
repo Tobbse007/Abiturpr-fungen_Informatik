@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Recht & Technik | AbiQuiz</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-color: #fca311;
+        }
+    </style>
+</head>
+
+<body data-topic="1">
+    <div class="glow-bg"></div>
+
+    <main class="container" style="padding-top: 3rem;">
+        <header class="app-header" style="padding-top: 0; padding-bottom: 2rem;">
+            <div class="header-inner">
+                <div class="branding">
+                    <i class="ph-fill ph-student"></i>
+                    <h1>Abi<span>Quiz</span></h1>
+                </div>
+
+                <nav class="global-nav">
+                    <a href="index.html" class="nav-link active">
+                        <i class="ph-fill ph-cards"></i>
+                        <span>Themen & Quiz</span>
+                    </a>
+                    <a href="mindmap.html" class="nav-link">
+                        <i class="ph-fill ph-share-network"></i>
+                        <span>Visuelle Mindmap</span>
+                    </a>
+                    <a href="analyse.html" class="nav-link">
+                        <i class="ph-fill ph-list-magnifying-glass"></i>
+                        <span>Detailanalyse</span>
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2rem;">
+            <div class="score-badge">
+                <i class="ph-fill ph-trophy"></i>
+                <span id="topic-score">0 / 0</span>
+            </div>
+        </div>
+
+        <header class="quiz-header">
+            <h1>Recht & Technik</h1>
+            <p>Urheberrecht, Datenschutz & Bildberechnung</p>
+        </header>
+
+        <div class="intro-box">
+            <i class="ph-fill ph-lightbulb"></i>
+            <p>Tipp: Versuch die Frage erst im Kopf zu beantworten, bevor du eine Option wählst. Klicke die richtige
+                Antwort an!</p>
+        </div>
+
+        <div id="quiz-progress" class="quiz-progress-container" style="display: none;">
+            <div class="quiz-progress-text">
+                <span id="progress-label">Frage 1 von X</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div id="progress-fill" class="quiz-progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="flashcards">
+
+            <!-- KUG & Urheberrecht -->
+            <div class="card" id="q_1_1">
+                <span class="card-tag">Urheberrecht</span>
+                <div class="card-question">Darf ich eine Bild/Grafik aus dem Internet einfach für meine Website
+                    verwenden?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Ja, solange ich die Quelle im Impressum
+                        angebe.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Ja, wenn es für eine private Schul-Website
+                        ist.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Nein, nur mit Erlaubnis
+                        des Urhebers oder CC-Lizenz.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Nein, außer das Bild ist älter als 10
+                        Jahre.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Richtig ist: Nein.</strong> Bilder sind grundsätzlich urheberrechtlich geschützt (§2
+                        UrhG). Man darf sie nur mit expliziter Erlaubnis des Urhebers oder unter einer entsprechenden
+                        CC-Lizenz verwenden. Die Schutzdauer beträgt 70 Jahre nach dem Tod des Urhebers.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_2">
+                <span class="card-tag">KUG</span>
+                <div class="card-question">Was muss ich beachten, wenn ich das Foto einer Person (z.B. Teamfoto)
+                    veröffentlichen möchte?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Ich brauche nur die Erlaubnis des
+                        Fotografen.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Ich benötige die
+                        Einwilligung der abgebildeten Person.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Bei Gruppen ab 5 Personen entfällt die
+                        Einwilligungspflicht.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Solange das Gesicht verpixelt ist, brauche
+                        ich nichts beachten.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Die Einwilligung ist zwingend erforderlich.</strong> Nach KUG §22 wird die Einwilligung
+                        der abgebildeten Person benötigt. Ausnahmen (§23 KUG) gelten für Personen der Zeitgeschichte
+                        oder bei Versammlungen.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_3">
+                <span class="card-tag">Panoramafreiheit</span>
+                <div class="card-question">Was besagt die Panoramafreiheit in Bezug auf Fotos von öffentlichen Gebäuden?
+                </div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Werke an öffentlichen
+                        Plätzen dürfen fotografiert werden (vom öffentlichen Grund).</button>
+                    <button class="option-btn" onclick="selectOption(this)">Man darf jedes Gebäude fotografieren,
+                        solange keine Menschen im Bild sind.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Man darf auch Drohnen nutzen, um über Mauern
+                        zu fotografieren.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es gilt nur für historische Gebäude, die
+                        älter als 70 Jahre sind.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Nach §59 UrhG dürfen Werke, die sich dauerhaft an öffentlichen Wegen/Plätzen befinden,
+                        fotografiert werden. Das Foto darf nur vom öffentlichen Grund aus gemacht werden (keine
+                        Leiter/Drohnen).</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_4">
+                <span class="card-tag">Gesetze</span>
+                <div class="card-question">Darf ich Gesetzestexte oder Paragrafen auf meiner Webseite zitieren?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Nur wenn ich eine Erlaubnis des
+                        Justizministeriums habe.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Nein, das ist streng verboten und
+                        strafbar.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Ja, aber nur für nicht-kommerzielle
+                        Zwecke.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Ja, amtliche Werke sind
+                        gemeinfrei.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Ja.</strong> Amtliche Werke wie Gesetze, Verordnungen oder Urteile sind nach §5 UrhG
+                        gemeinfrei und frei verwendbar.</p>
+                </div>
+            </div>
+
+            <!-- Creative Commons -->
+            <div class="card" id="q_1_5">
+                <span class="card-tag">Creative Commons</span>
+                <div class="card-question">Welche Bedeutung haben CC-Lizenzen für Webveröffentlichungen?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Sie garantieren, dass Bilder virenfrei
+                        sind.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Sie vereinfachen die
+                        legale Nutzung durch klare Lizenzbedingungen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Sie verlangen, dass man immer für Bilder
+                        bezahlen muss.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Bilder sind nach 5 Jahren automatisch
+                        gemeinfrei.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Sie ermöglichen Urhebern, Werke freizugeben, ohne auf alle Rechte zu verzichten. Der Nutzer sieht
+                        sofort, unter welchen Bedingungen die Nutzung erlaubt ist.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_6">
+                <span class="card-tag">Creative Commons</span>
+                <div class="card-question">Was bedeuten die CC-Kürzel BY, NC, SA und ND?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">BY: Nennung | NC:
+                        Nicht-Kommerziell | SA: Gleiche Bed. | ND: Keine Bearb.</button>
+                    <button class="option-btn" onclick="selectOption(this)">BY: Bezahlen | NC: No Copy | SA: Save As |
+                        ND: No Download</button>
+                    <button class="option-btn" onclick="selectOption(this)">BY: Nennung | NC: No Copyright | SA: Share
+                        All | ND: Non Digital</button>
+                    <button class="option-btn" onclick="selectOption(this)">BY: Be Yours | NC: Name Creator | SA: Share
+                        Anything | ND: No Direct Link</button>
+                </div>
+                <div class="card-answer">
+                    <p>
+                        <strong>BY (ⓘ)</strong> = Namensnennung <br>
+                        <strong>NC (€)</strong> = Nicht-kommerziell<br>
+                        <strong>SA (↻)</strong> = Share Alike (Gleiche Bedingungen)<br>
+                        <strong>ND (=)</strong> = No Derivatives (Keine Bearbeitung)
+                    </p>
+                </div>
+            </div>
+
+            <!-- DSGVO & Datensicherheit -->
+            <div class="card" id="q_1_7">
+                <span class="card-tag">DSGVO</span>
+                <div class="card-question">Warum sind Patientendaten nach DSGVO besonders schützenswert?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Weil Ärzte sie verkaufen könnten.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Weil Versicherungen pro Datensatz zahlen
+                        müssen.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Es sind "besondere
+                        Kategorien"; ein Missbrauch kann existenzielle Folgen haben.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Weil sie besonders viel Speicherplatz
+                        belegen.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Gemäß Art. 9 DSGVO gehören Gesundheitsdaten zu den „besonderen Kategorien" personenbezogener
+                        Daten. Ein Missbrauch kann für Betroffene existenzielle Folgen haben (z.B. Nachteile bei
+                        Versicherungen).</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_8">
+                <span class="card-tag">DSGVO</span>
+                <div class="card-question">Was ist KEINE zulässige Rechtsgrundlage nach Art. 6 DSGVO zur
+                    Datenspeicherung?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Einwilligung der betroffenen Person</button>
+                    <button class="option-btn" onclick="selectOption(this)">Zur Erfüllung eines Vertrags</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Zum Weiterverkauf an
+                        Dritte ohne Wissen der Person</button>
+                    <button class="option-btn" onclick="selectOption(this)">Gesetzliche Pflicht (z.B. Steuerliche
+                        Aufbewahrung)</button>
+                </div>
+                <div class="card-answer">
+                    <p>Ein Weiterverkauf an Dritte ohne explizite, zuvor gegebene Einwilligung oder andere valide
+                        Rechtsgrundlage ist verboten.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_9">
+                <span class="card-tag">Datensicherheit</span>
+                <div class="card-question">Wie unterscheiden sich Zutritts- und Zugangskontrolle?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Zutritt = Physisch
+                        (Räume) | Zugang = Digital (Passwort)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Zutritt = Digital (Passwort) | Zugang =
+                        Physisch (Räume)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Zutritt = Internetzugang freigeben | Zugang
+                        = Tür aufschließen</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es gibt keinen Unterschied, die Begriffe
+                        sind Synomyne.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Zutrittskontrolle (physisch):</strong> Verhindert Personen den körperlichen Zugang zu
+                        geschützten Räumen (z.B. Chipkarte für den Serverraum).<br>
+                        <strong>Zugangskontrolle (digital):</strong> Verhindert unberechtigte Nutzung von IT-Systemen am
+                        PC (z.B. Passwort, 2FA).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Technik & Berechnung -->
+            <div class="card" id="q_1_10">
+                <span class="card-tag">Berechnung</span>
+                <div class="card-question">Auf welche Dateigröße kommt ein unkomprimiertes Bild (1920x1080) bei 24 Bit
+                    Farbtiefe ca.?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">ca. 1,5 MB</button>
+                    <button class="option-btn" onclick="selectOption(this)">ca. 24 MB</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">ca. 5,93 MB</button>
+                    <button class="option-btn" onclick="selectOption(this)">ca. 47 MB</button>
+                </div>
+                <div class="card-answer">
+                    <p>1. 1920 × 1080 = 2.073.600 Pixel.<br>
+                        2. 2.073.600 × 24 = 49.766.400 Bit.<br>
+                        3. 49.766.400 / 8 = 6.220.800 Byte.<br>
+                        4. 6.220.800 / (1024 × 1024) ≈ <strong>5,93 MB</strong>.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_11">
+                <span class="card-tag">Hexadezimal</span>
+                <div class="card-question">Welcher Hexadezimal-Code entspricht dem RGB-Wert (255, 25, 195)?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">#00FFC3</button>
+                    <button class="option-btn" onclick="selectOption(this)">#FFFFFF</button>
+                    <button class="option-btn" onclick="selectOption(this)">#FE19C4</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">#FF19C3</button>
+                </div>
+                <div class="card-answer">
+                    <p>255 = Binär 1111 1111 = <strong>FF</strong><br>
+                        25 = Binär 0001 1001 = <strong>19</strong><br>
+                        195 = Binär 1100 0011 = <strong>C3</strong><br>
+                        Code: <code>#FF19C3</code>.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_12">
+                <span class="card-tag">Komprimierung</span>
+                <div class="card-question">Was zeichnet die verlustbehaftete Komprimierung (z.B. JPEG) aus?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Die Datei lässt sich am Ende exakt 1:1
+                        wiederherstellen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Sie ist besonders gut für Logos mit harten
+                        Kanten geeignet.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Daten werden dauerhaft
+                        entfernt (kleinere Dateigröße), ideal für Fotos.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Die Dateigröße bleibt identisch, nur am
+                        Farbprofil ändert sich was.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Bei der verlustbehafteten Komprimierung werden Daten, die für das menschliche Auge kaum sichtbar
+                        sind, dauerhaft entfernt. Dies sorgt für sehr kleine Dateien, die ideal für fotorealistische
+                        Bilder im Web sind.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_13">
+                <span class="card-tag">Berechnung</span>
+                <div class="card-question">Wie berechnet man die Pixeldichte (ppi) eines Displays?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Diagonale in Px /
+                        Zoll-Diagonale</button>
+                    <button class="option-btn" onclick="selectOption(this)">Breite in Px * Höhe in Px</button>
+                    <button class="option-btn" onclick="selectOption(this)">Pixelanzahl / 1024</button>
+                    <button class="option-btn" onclick="selectOption(this)">Farbtiefe * Auflösung</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>ppi = Diagonale in Pixel / Diagonale in Zoll.</strong><br>
+                        Die Diagonale in Pixel berechnet man mit dem Satz des Pythagoras: √(Breite² + Höhe²).</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_14">
+                <span class="card-tag">Recht</span>
+                <div class="card-question">Welches Rechtsgebiet ist bei der Wahl eines Domain-Namens vorrangig zu
+                    prüfen?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Markenrecht
+                        (MarkenG)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Strafgesetzbuch (StGB)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Telemediengesetz (TMG)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Grundgesetz (GG)</button>
+                </div>
+                <div class="card-answer">
+                    <p>Bei der Domain-Wahl muss vor allem das <strong>Markenrecht</strong> (Vermeidung von
+                        Verwechslungsgefahr mit geschützten Marken) und das <strong>Namensrecht</strong> (§12 BGB)
+                        geprüft werden.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_15">
+                <span class="card-tag">Impressum</span>
+                <div class="card-question">Wer ist laut §5 TMG zur Bereitstellung eines Impressums verpflichtet?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Nur große Online-Shops wie Amazon.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Nur Webseiten mit mehr als 10.000
+                        Besuchern.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Jeder geschäftsmäßige
+                        Telemediendienst.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Nur Webseiten, die Cookies
+                        verwenden.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Nach <strong>§5 TMG</strong> muss jeder geschäftsmäßige Telemediendienst (auch Infoseiten ohne
+                        direkten Verkauf) ein Impressum führen.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_1_16">
+                <span class="card-tag">Rechtsfolgen</span>
+                <div class="card-question">Welche zivilrechtliche Folge hat eine Urheberrechtsverletzung meistens?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Direkte Verhaftung durch die
+                        Polizei.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Abmahnung mit
+                        Unterlassungserklärung & Schadensersatz.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Löschung des gesamten
+                        Internetanschlusses.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Verlust der deutschen
+                        Staatsbürgerschaft.</button>
+                </div>
+                <div class="card-answer">
+                    <p>Gemäß <strong>§97 UrhG</strong> kann der Verletzte auf Unterlassung und Schadensersatz klagen.
+                        Dies geschieht meist erst per Abmahnung.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

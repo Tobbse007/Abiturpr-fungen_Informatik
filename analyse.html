@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abi Informatik - Detailanalyse</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="branding">
+                <i class="ph-fill ph-student"></i>
+                <h1>Abi<span>Quiz</span></h1>
+            </div>
+            <p class="subtitle">Interaktives Training für dein Informatik-Abitur</p>
+
+            <nav class="global-nav">
+                <a href="index.html" class="nav-link">
+                    <i class="ph-fill ph-cards"></i>
+                    <span>Themen & Quiz</span>
+                </a>
+                <a href="mindmap.html" class="nav-link">
+                    <i class="ph-fill ph-share-network"></i>
+                    <span>Visuelle Mindmap</span>
+                </a>
+                <a href="analyse.html" class="nav-link active">
+                    <i class="ph-fill ph-list-magnifying-glass"></i>
+                    <span>Detailanalyse</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="max-width: 1400px;">
+
+        <div class="intro-box">
+            <i class="ph-fill ph-info"></i>
+            <p>Detaillierte Analyse der Abituraufgaben (G-Kurs, Saarland). Jeder Block steht für ca. 25 Prüfungspunkte
+                (25%). Die Analyse basiert auf den Jahren 2021, 2022 und 2025.</p>
+        </div>
+
+        <div class="dm-container">
+
+            <div class="dm-task-card" style="--task-color: #fca311;">
+                <div class="dm-task-head" onclick="toggleTaskCard(this)">
+                    <div class="dm-stripe"></div>
+                    <div class="dm-head-info">
+                        <div class="dm-num">01</div>
+                        <div class="dm-titles">
+                            <h2 class="dm-title">Rechtliche & technische Aspekte der Veröffentlichung</h2>
+                            <p class="dm-subtitle"> Urheberrecht · KUG · Creative Commons · DSGVO · Bildberechnung</p>
+                        </div>
+                    </div>
+                    <div class="dm-points-box">
+                        <span class="dm-pts-val">25</span>
+                        <span class="dm-pts-label">Punkte</span>
+                    </div>
+                    <div class="dm-toggle">
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                </div>
+                <div class="dm-task-body">
+                    <div class="dm-body-inner">
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-camera"></i></div>
+                                <h3 class="dm-section-title">Urheberrecht & KUG — Bilder rechtlich beurteilen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Bild/Grafik aus dem Internet verwenden</div>
+                                    </div>
+                                    <div class="dm-row-detail">Grundsätzlich urheberrechtlich geschützt (§2 UrhG). Nur mit Erlaubnis des Urhebers oder unter CC-Lizenz verwenden. Schutzdauer: 70 Jahre nach Tod des Urhebers. Ohne Erlaubnis: Abmahnung + Schadensersatz möglich.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Foto einer Person veröffentlichen (Porträt, Teamfoto, Mitarbeiter)</div>
+                                    </div>
+                                    <div class="dm-row-detail">KUG §22: Einwilligung der abgebildeten Person nötig. Ausnahmen §23: Personen der Zeitgeschichte (z.B. Minister bei offiziellem Besuch), Personen als Beiwerk, Versammlungen/öffentliche Aufzüge. Teamfotos: Einwilligung aller Personen einholen.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Foto öffentliches Gebäude / Skulptur im Park (Panoramafreiheit)</div>
+                                    </div>
+                                    <div class="dm-row-detail">§59 UrhG: Werke dauerhaft an öffentlichen Wegen/Plätzen dürfen fotografiert werden. Einschränkungen: nur von öffentlichem Grund aus, keine Innenräume, kein Modellnachbau. Park ≠ automatisch öffentlicher Weg → Rückfrage nötig, ob dauerhaft und zugänglich.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Gesetzestext / Paragraf zitieren (z.B. §630a BGB, §33 SGB)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Amtliche Werke (Gesetze, Verordnungen, Urteile) sind nach §5 UrhG gemeinfrei → keine urheberrechtlichen Einschränkungen, frei verwendbar und zitierbar.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Zitat einer verstorbenen Person (z.B. Nietzsche †1900)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Schutzdauer 70 Jahre nach Tod → Nietzsche seit 1970 gemeinfrei → frei verwendbar. Immer Todesjahr + 70 Jahre prüfen!</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Strafrechtliche Konsequenzen bei unerlaubter Nutzung</div>
+                                    </div>
+                                    <div class="dm-row-detail">§97 UrhG: Unterlassung + Schadensersatz (zivilrechtlich). §106 UrhG: bis zu 3 Jahre Freiheitsstrafe oder Geldstrafe (strafrechtlich). Abmahnung mit Unterlassungserklärung häufigster Weg.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-copyright"></i></div>
+                                <h3 class="dm-section-title">Creative Commons Lizenzen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Bedeutung von CC für Webveröffentlichungen</div>
+                                    </div>
+                                    <div class="dm-row-detail">CC-Lizenzen ermöglichen Urhebern, Werke kostenlos zur Nutzung freizugeben ohne auf alle Rechte zu verzichten. Nutzer wissen sofort, was erlaubt ist → vereinfacht legale Verwendung von Bildern/Texten im Web.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erklären</span>
+                                        <div class="dm-row-main">CC-Symbole/Kürzel bedeuten (BY, NC, SA, ND)</div>
+                                    </div>
+                                    <div class="dm-row-detail">BY (ⓘ) = Namensnennung Pflicht | NC (€-Symbol) = nur nicht-kommerziell | SA (↻) = Weitergabe unter gleichen Bedingungen | ND (=) = keine Bearbeitung erlaubt.BY-NC-SA = Nennung + kein Verkauf + Weitergabe mit gleicher Lizenz.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-lock"></i></div>
+                                <h3 class="dm-section-title">Datenschutz — DSGVO</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Warum Patientendaten/Gesundheitsdaten besonders schützenswert?</div>
+                                    </div>
+                                    <div class="dm-row-detail">Art. 9 DSGVO: Gesundheitsdaten = besondere Kategorie personenbezogener Daten → strengere Bedingungen. Missbrauch kann existenzielle Folgen haben (Diskriminierung, Versicherung). Übermittlung nur verschlüsselt und mit expliziter Einwilligung.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Nennen</span>
+                                        <div class="dm-row-main">3 Fälle in denen Daten gespeichert werden dürfen</div>
+                                    </div>
+                                    <div class="dm-row-detail">Art. 6 DSGVO: 1) Einwilligung der Person. 2) Vertragserfüllung. 3) Gesetzliche Pflicht. Weitere: lebenswichtige Interessen, öffentliches Interesse, berechtigtes Interesse des Verantwortlichen.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beurteilen</span>
+                                        <div class="dm-row-main">Server/Cloud im nichteuropäischen Ausland (z.B. USA)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Drittland-Übermittlung (Art. 44–49 DSGVO): grundsätzlich problematisch. Nur erlaubt mit Angemessenheitsbeschluss der EU-Kommission oder Standardvertragsklauseln (SCC). USA: Privacy Shield ungültig → nur mit SCC möglich, erhöhter Aufwand.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Recht auf Löschung (Kunde fordert Datenlöschung)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Art. 17 DSGVO: Betroffene können Löschung verlangen wenn Zweck entfallen ist oder Einwilligung widerrufen. Ausnahme: gesetzliche Aufbewahrungspflichten (z.B. Steuerrecht 10 Jahre) können Löschung verzögern.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Nennen</span>
+                                        <div class="dm-row-main">Weitere Datenschutzgesetze unterhalb der DSGVO</div>
+                                    </div>
+                                    <div class="dm-row-detail">BDSG (Bundesdatenschutzgesetz) auf Bundesebene, LDSG (Landesdatenschutzgesetz) auf Landesebene. Beide konkretisieren die DSGVO für Deutschland.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-shield"></i></div>
+                                <h3 class="dm-section-title">Datensicherheit — Maßnahmen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Benennen</span>
+                                        <div class="dm-row-main">Maßnahme für Zutrittskontrolle (physisch)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Chipkarte / Schlüssel / Zahlenkombination / Fingerabdruckscanner am Türschloss. Verhindert unberechtigten physischen Zugang zu Räumen (Medikamentenraum, Serverraum).</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Benennen</span>
+                                        <div class="dm-row-main">Maßnahme für Zugangskontrolle (PC/System)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Passwort / PIN / Zwei-Faktor-Authentifizierung (2FA) / Benutzername + Passwort. Verhindert unberechtigten digitalen Zugang zu IT-Systemen.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Benennen</span>
+                                        <div class="dm-row-main">Maßnahme für Weitergabekontrolle / Internet-Gefahren</div>
+                                    </div>
+                                    <div class="dm-row-detail">Verschlüsselung (TLS/SSL) bei Übertragung · Antivirenprogramm gegen Schadsoftware · Firewall gegen unerwünschte Zugriffe · 2FA gegen Konten-Angriffe.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Datenschutz vs. Datensicherheit — müssen getrennt betrachtet werden?</div>
+                                    </div>
+                                    <div class="dm-row-detail">Aussage falsch: Beide ergänzen sich. Datenschutz = rechtlicher Schutz personenbezogener Daten. Datensicherheit = technisch-organisatorische Maßnahmen für alle Daten. Datensicherheit ist Voraussetzung für effektiven Datenschutz.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-calculator"></i></div>
+                                <h3 class="dm-section-title">Technisches: Bild, Farbe & Berechnung</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Berechnen</span>
+                                        <div class="dm-row-main">Speicherbedarf eines Bildes in Megabyte</div>
+                                    </div>
+                                    <div class="dm-row-detail">Pixel = Breite × Höhe → Bits = Pixel × Farbtiefe → Byte = Bits ÷ 8 → MB = Byte ÷ 1.048.576Beispiel 1920×1080 bei 24 Bit: 1920×1080 = 2.073.600 × 24 = 49.766.400 Bit ÷ 8 = 6.220.800 Byte ÷ 1.048.576 ≈ 5,93 MB</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Umrechnen</span>
+                                        <div class="dm-row-main">RGB-Dezimal → Binär → Hexadezimal</div>
+                                    </div>
+                                    <div class="dm-row-detail">Jede Zahl (0–255) → 8-Bit-Binär, dann je 4 Bit → 1 Hex-Zeichen.Beispiel (255, 25, 195):255 = 1111 1111 = FF25 = 0001 1001 = 19195 = 1100 0011 = C3→ Farbe: #FF19C3</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Berechnen</span>
+                                        <div class="dm-row-main">Farbtiefe → darstellbare Farben; welche für Fotos?</div>
+                                    </div>
+                                    <div class="dm-row-detail">2^n Farben: 16 Bit = 65.536 · 24 Bit = 16.777.216 („True Color"). Für fotorealistische Bilder: 24 Bit wählen → stufenlose Farbverläufe, kein Banding.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Vergleichen</span>
+                                        <div class="dm-row-main">Verlustfreie vs. verlustbehaftete Komprimierung</div>
+                                    </div>
+                                    <div class="dm-row-detail">Verlustfrei (PNG, GIF): exakt wiederherstellbar, weniger Kompression. Für Logos/Grafiken mit scharfen Kanten.Verlustbehaftet (JPEG): Daten dauerhaft entfernt, deutlich kleinere Datei. Für Web-Fotos → kürzere Ladezeit, kaum wahrnehmbare Qualitätsunterschiede.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Berechnen</span>
+                                        <div class="dm-row-main">Pixeldichte in ppi (pixels per inch)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Diagonale in Px = √(B²+H²) ÷ Zoll-Diagonale.60-Zoll-Display, 1920×1080: √(1920²+1080²) = √4.852.800 ≈ 2203 Px ÷ 60 ≈ 36,7 ppi</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-bank"></i></div>
+                                <h3 class="dm-section-title">Weitere Rechtsgebiete (neu 2025)</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Domain-Wahl: Welche Rechtsgebiete beachten?</div>
+                                    </div>
+                                    <div class="dm-row-detail">Markenrecht (MarkenG): Domain darf keine eingetragene Marke verletzen → Markenrecherche. Namensrecht (§12 BGB): kein fremder Name. Wettbewerbsrecht (UWG): keine irreführenden Domains.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Impressumspflicht gilt auch für Produktvorstellungsseiten</div>
+                                    </div>
+                                    <div class="dm-row-detail">TMG §5: Jede geschäftsmäßig betriebene Website braucht Impressum (Name, Anschrift, Kontakt). Gilt auch für reine Markenpräsentationsseiten — Herr Müller irrt sich!</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Nennen</span>
+                                        <div class="dm-row-main">Nutzungsrechte die Agentur dem Kunden einräumen muss</div>
+                                    </div>
+                                    <div class="dm-row-detail">Einfaches Nutzungsrecht (Urheber behält alle weiteren Rechte) oder ausschließliches Nutzungsrecht (nur Lizenznehmer darf nutzen). Rechtsgebiet: Urheberrecht, §31 UrhG.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-tip">
+                            <i class="ph ph-lightbulb dm-tip-icon"></i>
+                            <div class="dm-tip-text">
+                                Lernstrategie Aufgabe 1: Urheberrecht + CC-Symbole + DSGVO-Grundlagen + Bildberechnung kommen in jedem Jahrgang vor. Rechenweg bei Speicherbedarf und Hex-Umrechnung immer vollständig schrittweise aufschreiben — jeder Zwischenschritt gibt Punkte. CC-Kürzel BY/NC/SA/ND auswendig lernen!
+                            </div>
+                        </div>
+
+                        <a href="thema_1.html" class="dm-quiz-link" style="margin-top: 2rem;">
+                            <i class="ph-fill ph-play-circle"></i>
+                            Quiz zu Thema 1 starten
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dm-task-card" style="--task-color: #4361ee;">
+                <div class="dm-task-head" onclick="toggleTaskCard(this)">
+                    <div class="dm-stripe"></div>
+                    <div class="dm-head-info">
+                        <div class="dm-num">02</div>
+                        <div class="dm-titles">
+                            <h2 class="dm-title">Webseitengestaltung — HTML & CSS</h2>
+                            <p class="dm-subtitle"> Struktur · Tags · Selektoren · Einbindung · Maßeinheiten</p>
+                        </div>
+                    </div>
+                    <div class="dm-points-box">
+                        <span class="dm-pts-val">25</span>
+                        <span class="dm-pts-label">Punkte</span>
+                    </div>
+                    <div class="dm-toggle">
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                </div>
+                <div class="dm-task-body">
+                    <div class="dm-body-inner">
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-book-open"></i></div>
+                                <h3 class="dm-section-title">HTML & CSS — Grundlagen-Theorie</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Funktion HTML vs. CSS + Vorteile der Trennung</div>
+                                    </div>
+                                    <div class="dm-row-detail">HTML = Struktur/Inhalt (Tags definieren Bedeutung). CSS = Design/Layout (Aussehen unabhängig vom Inhalt). Vorteile: 1) Zentrales Styling für alle Seiten. 2) HTML-Datei bleibt schlank. 3) Design leicht anpassbar ohne HTML anzufassen.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Block- vs. Inline-Elemente — Unterschied + je 2 Beispiele</div>
+                                    </div>
+                                    <div class="dm-row-detail">Block: volle Breite, neue Zeile → &lt;div&gt; &lt;p&gt; &lt;h1&gt; &lt;table&gt; &lt;ul&gt;.Inline: nur so breit wie Inhalt, kein Zeilenumbruch → &lt;span&gt; &lt;a&gt; &lt;img&gt; &lt;strong&gt;.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Interne vs. externe Hyperlinks</div>
+                                    </div>
+                                    <div class="dm-row-detail">Intern: gleiche Website, relative URL: href="kontakt.html". Extern: andere Website, absolute URL: href="https://bundesaerztekammer.de". Neuer Tab: target="_blank".</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-pencil"></i></div>
+                                <h3 class="dm-section-title">HTML — Code nach Vorlage schreiben</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">HTML-Body nach Bildvorlage umsetzen</div>
+                                    </div>
+                                    <div class="dm-row-detail">Typische Elemente: &lt;h1&gt;Titel&lt;/h1&gt; · &lt;p&gt;Text&lt;/p&gt; · &lt;img src="mueller.jpg" width="480" height="300"&gt; · &lt;ul&gt;&lt;li&gt;Punkt&lt;/li&gt;&lt;/ul&gt; · &lt;a href="https://..." target="_blank"&gt;Link&lt;/a&gt;</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">HTML-Tabelle mit Kopfzeile und Datenzeilen</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;table&gt;&lt;tr&gt;&lt;th&gt;Obstsorte&lt;/th&gt;&lt;th&gt;Farbe&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;Apfel&lt;/td&gt;&lt;td&gt;Rot&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;Struktur immer: table → tr → th (Kopf) / td (Daten).</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">ID einem HTML-Element zuweisen</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;table id="tab_1"&gt; — id-Attribut im öffnenden Tag, Wert eindeutig pro Seite.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-paint-brush"></i></div>
+                                <h3 class="dm-section-title">CSS — Selektoren, Regeln & typische Aufgaben</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Definieren</span>
+                                        <div class="dm-row-main">Selektor · Attribut · Attributwert</div>
+                                    </div>
+                                    <div class="dm-row-detail">Selektor: welches Element wird gestylt (z.B. h1, .klasse, #id). Attribut: CSS-Eigenschaft (z.B. color). Attributwert: Einstellung (z.B. red).Struktur: selektor { attribut: wert; }</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">CSS für Tabelle (border, collapse, padding) — Prüfungs-Klassiker!</div>
+                                    </div>
+                                    <div class="dm-row-detail">table, td, th {&nbsp;&nbsp;border: 1px solid blue;&nbsp;&nbsp;border-collapse: collapse;&nbsp;&nbsp;padding: 5px;}border-collapse:collapse verhindert doppelte Rahmenlinien.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">CSS für body, li, erstes Listenelement</div>
+                                    </div>
+                                    <div class="dm-row-detail">body { font-family: arial; background-color: lightgrey; }li { color: darkred; }li:first-child { font-family: impact; }</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Unterscheiden</span>
+                                        <div class="dm-row-main">Klassen- vs. ID-Selektor</div>
+                                    </div>
+                                    <div class="dm-row-detail">Klasse (.name): mehrere Elemente, HTML: class="rot". ID (#name): eindeutig einmal pro Seite, HTML: id="tab_1". ID hat höhere CSS-Spezifität. Zeichen: . für Klasse, # für ID.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-link"></i></div>
+                                <h3 class="dm-section-title">CSS — 3 Einbindungsmöglichkeiten</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">① Extern — .css-Datei</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;link href="styles.css" rel="stylesheet"&gt; im &lt;head&gt;. Verwendung: einheitliches Design für den gesamten Webauftritt. Beste Wartbarkeit → Änderung gilt für alle Seiten.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">② Intern — &lt;style&gt;-Block im &lt;head&gt;</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;style&gt; h1 { color: red; } &lt;/style&gt;. Verwendung: eine einzelne Seite braucht abweichendes Design. Überschreibt externe CSS-Regeln.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">③ Inline — style-Attribut direkt im Tag</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;h1 style="color: green;"&gt;. Verwendung: ein einzelnes Element soll anders aussehen. Höchste Priorität (überschreibt alles), aber schlechteste Wartbarkeit.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-ruler"></i></div>
+                                <h3 class="dm-section-title">CSS — Maßeinheiten & responsives Design (2025)</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Absolute vs. relative Maßeinheiten + je ein Beispiel</div>
+                                    </div>
+                                    <div class="dm-row-detail">Absolut: feste Größe unabhängig vom Gerät → px (Pixel), cm, pt.Relativ: skaliert mit Viewport/Elternelement → % (relativ zum Elternelement), em (Schriftgröße des Elternelements), rem (Root-Schriftgröße), vw/vh (Viewport).</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Beschreiben</span>
+                                        <div class="dm-row-main">Vorteile relativer Maßeinheiten für responsives Design</div>
+                                    </div>
+                                    <div class="dm-row-detail">Inhalte skalieren automatisch mit der Bildschirmgröße → eine Website passt sich Smartphone, Tablet und Desktop an. Verbessert Barrierefreiheit (Nutzer kann Schriftgröße im Browser erhöhen → em/rem skaliert mit).</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-tip">
+                            <i class="ph ph-lightbulb dm-tip-icon"></i>
+                            <div class="dm-tip-text">
+                                Lernstrategie Aufgabe 2: CSS-Tabellen-Regeln (border: 1px solid blue; border-collapse: collapse; padding: 5px;) kommen prüfungsgarantiert. Die 3 Einbindungsmöglichkeiten mit Vor-/Nachteilen auswendig lernen. HTML-Struktur table→tr→th/td sicher beherrschen. Tipp: CSS-Syntax immer exakt: Selektor { Attribut: Wert; } — geschweifte Klammern, Doppelpunkt, Semikolon!
+                            </div>
+                        </div>
+
+                        <a href="thema_2.html" class="dm-quiz-link" style="margin-top: 2rem;">
+                            <i class="ph-fill ph-play-circle"></i>
+                            Quiz zu Thema 2 starten
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dm-task-card" style="--task-color: #4cc9f0;">
+                <div class="dm-task-head" onclick="toggleTaskCard(this)">
+                    <div class="dm-stripe"></div>
+                    <div class="dm-head-info">
+                        <div class="dm-num">03</div>
+                        <div class="dm-titles">
+                            <h2 class="dm-title">PAP & JavaScript</h2>
+                            <p class="dm-subtitle"> Ablaufplan · DOM · Variablen · if/else · Schleifen · Events</p>
+                        </div>
+                    </div>
+                    <div class="dm-points-box">
+                        <span class="dm-pts-val">25</span>
+                        <span class="dm-pts-label">Punkte</span>
+                    </div>
+                    <div class="dm-toggle">
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                </div>
+                <div class="dm-task-body">
+                    <div class="dm-body-inner">
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-tree-structure"></i></div>
+                                <h3 class="dm-section-title">Programmablaufplan (PAP) — Teilaufgabe 1 immer</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">PAP zeichnen — Symbole beherrschen</div>
+                                    </div>
+                                    <div class="dm-row-detail">Oval = Start / Ende · Parallelogramm = Ein-/Ausgabe · Rechteck = Verarbeitung/Zuweisung · Raute = Bedingung (Ja/Nein-Äste) · Schleife = Raute mit Rückpfeil, Zähler-Init vor Schleife.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Wissen</span>
+                                        <div class="dm-row-main">Typische PAP-Szenarien im Abitur</div>
+                                    </div>
+                                    <div class="dm-row-detail">2021: Gutschrift-Rechner → einfache if/else (Gesamtpreis ≥ 200 € → Gutschrift 15 €, sonst 0).2022: Mengen-Rechner → for-Schleife von min bis max, 3 Berechnungen (Zutat A/B/C) pro Durchlauf.2025: Stromkosten → Berechnung + if/else (Verbrauch/Personen > 1000 → „Hoher Verbrauch").</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-terminal"></i></div>
+                                <h3 class="dm-section-title">JavaScript — Variablen, Datentypen, Begriffe</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Definieren</span>
+                                        <div class="dm-row-main">Datentypen der Variablen benennen</div>
+                                    </div>
+                                    <div class="dm-row-detail">var startwert = 0; → Number (Zahl)var ausgabe = ""; → String (Zeichenkette)Weitere: Boolean (true/false). Deklaration mit var oder let.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Definieren</span>
+                                        <div class="dm-row-main">Lokale Variable erklären</div>
+                                    </div>
+                                    <div class="dm-row-detail">Mit var innerhalb einer Funktion deklarierte Variable. Nur innerhalb dieser Funktion sichtbar und gültig — außerhalb nicht zugreifbar.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Warum ergibt 12 + 15 = „1215" statt 27?</div>
+                                    </div>
+                                    <div class="dm-row-detail">.value liefert immer einen String. "12" + "15" = "1215" (Strings werden verkettet). Lösung: parseInt(wert) bei ganzen Zahlen oder parseFloat(wert) bei Dezimalzahlen → wandelt String in Zahl um.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-desktop"></i></div>
+                                <h3 class="dm-section-title">JavaScript — DOM-Zugriff Eingabe & Ausgabe</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Implementieren</span>
+                                        <div class="dm-row-main">Wert aus Eingabefeld lesen</div>
+                                    </div>
+                                    <div class="dm-row-detail">var wert = document.getElementById("feldId").value;Bei Rechnung immer umwandeln: var zahl = parseInt(document.getElementById("id").value);</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Implementieren</span>
+                                        <div class="dm-row-main">Ergebnis ausgeben (Feld oder div)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Eingabefeld: document.getElementById("id").value = ergebnis;Div/Span: document.getElementById("id").innerHTML = text;innerHTML erlaubt HTML-Tags (z.B. "Text&lt;br&gt;Zeile2")</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Implementieren</span>
+                                        <div class="dm-row-main">Element ein-/ausblenden (display)</div>
+                                    </div>
+                                    <div class="dm-row-detail">document.getElementById("formel").style.display = "block"; // einblendendocument.getElementById("formel").style.display = "none"; // ausblendenZwei separate Funktionen: f_formel_einblenden() / f_formel_ausblenden()</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Ergänzen</span>
+                                        <div class="dm-row-main">Button-Event verknüpfen (onclick)</div>
+                                    </div>
+                                    <div class="dm-row-detail">&lt;button type="button" onclick="funktion();"&gt;Klick&lt;/button&gt;Im Lückentext: type="button", Event-Attribut = "onclick".</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-arrows-clockwise"></i></div>
+                                <h3 class="dm-section-title">JavaScript — Kontrollstrukturen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">if/else für Bedingung</div>
+                                    </div>
+                                    <div class="dm-row-detail">if (gesamtpreis &gt;= 200) {&nbsp;&nbsp;gutschrift = 15;} else {&nbsp;&nbsp;gutschrift = 0;}Stromkosten 2025: var proP = verbrauch / personen;if (proP &gt; 1000) { meldung = "Hoher Verbrauch"; }else { meldung = "Normalverbrauch"; }</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">for-Schleife (Mengen-Rechner 2022)</div>
+                                    </div>
+                                    <div class="dm-row-detail">for (var i = startwert; i &lt;= endwert; i++) {&nbsp;&nbsp;ausgabe += i + " Tube(n)&lt;br&gt;"&nbsp;&nbsp;+ "Zutat A " + (i*10) + " Gramm&lt;br&gt;"&nbsp;&nbsp;+ "Zutat B " + (i*12) + " Gramm&lt;br&gt;"&nbsp;&nbsp;+ "Zutat C " + (i*15) + " Gramm&lt;br&gt;&lt;br&gt;";}</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Code verbal beschreiben (Lückentext-Aufgaben)</div>
+                                    </div>
+                                    <div class="dm-row-detail">Zeilen 9–11 (Beispiel): „Drei Variablen werden deklariert und initialisiert: startwert und endwert mit 0, ausgabe mit leerem String." Schleife: „Die for-Schleife läuft von startwert bis endwert, i wird je Durchlauf um 1 erhöht, die Ausgabe mit neuen Zeilen ergänzt."</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-list-numbers"></i></div>
+                                <h3 class="dm-section-title">Lückentext — typische Lösungen (2022)</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Ergänzen</span>
+                                        <div class="dm-row-main">Alle 10 Lücken im Mengen-Rechner-Code</div>
+                                    </div>
+                                    <div class="dm-row-detail">[1] = "sw" · [2] = "ew" · [3] = startwert · [4] = &lt;= · [5] = i++[6] = 10 (A pro Tube) · [7] = 12 (B = A×1,2) · [8] = 15 (C = A×1,5)[9] = button · [10] = onclick</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-tip">
+                            <i class="ph ph-lightbulb dm-tip-icon"></i>
+                            <div class="dm-tip-text">
+                                Lernstrategie Aufgabe 3: PAP-Symbole auswendig kennen und sauber zeichnen. JS-Grundstruktur üben: Variablen → parseInt() lesen → berechnen → if/else → Ausgabe schreiben. parseInt() nicht vergessen! Das ist der häufigste Fehler — .value liefert immer String. Button: immer type="button" onclick="funktion();".
+                            </div>
+                        </div>
+
+                        <a href="thema_3.html" class="dm-quiz-link" style="margin-top: 2rem;">
+                            <i class="ph-fill ph-play-circle"></i>
+                            Quiz zu Thema 3 starten
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dm-task-card" style="--task-color: #f72585;">
+                <div class="dm-task-head" onclick="toggleTaskCard(this)">
+                    <div class="dm-stripe"></div>
+                    <div class="dm-head-info">
+                        <div class="dm-num">04</div>
+                        <div class="dm-titles">
+                            <h2 class="dm-title">Datenbanken — ERM & SQL</h2>
+                            <p class="dm-subtitle"> Entity-Relationship-Modell · DDL · DML · SELECT · JOIN</p>
+                        </div>
+                    </div>
+                    <div class="dm-points-box">
+                        <span class="dm-pts-val">25</span>
+                        <span class="dm-pts-label">Punkte</span>
+                    </div>
+                    <div class="dm-toggle">
+                        <i class="ph ph-caret-down"></i>
+                    </div>
+                </div>
+                <div class="dm-task-body">
+                    <div class="dm-body-inner">
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-folders"></i></div>
+                                <h3 class="dm-section-title">ERM — Begriffe & Definitionen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Definieren</span>
+                                        <div class="dm-row-main">Primärschlüssel · zusammengesetzter PK · Fremdschlüssel</div>
+                                    </div>
+                                    <div class="dm-row-detail">Primärschlüssel: eindeutiges Attribut zur Identifikation jedes Datensatzes, darf nicht NULL sein (im ERM unterstrichen).Zusammengesetzter PK: mehrere Attribute gemeinsam eindeutig (typisch bei M:N-Verbindungstabellen).Fremdschlüssel: verweist auf PK einer anderen Tabelle → stellt referentielle Integrität sicher.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">Redundanz — Begriff und Nachteile</div>
+                                    </div>
+                                    <div class="dm-row-detail">Redundanz: gleiche Daten mehrfach gespeichert (z.B. PLZ + Ort in jedem Mitarbeiterdatensatz). Nachteile: 1) Inkonsistenz bei Änderungen (nicht alle Stellen aktualisiert). 2) Unnötiger Speicherverbrauch. Lösung: Normalisierung.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-pencil"></i></div>
+                                <h3 class="dm-section-title">ERM zeichnen — ca. 10 Punkte immer</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erstellen</span>
+                                        <div class="dm-row-main">ERM nach Sachverhalt — Vorgehen</div>
+                                    </div>
+                                    <div class="dm-row-detail">1) Entitäten aus Substantiven ableiten. 2) Attribute festlegen (PK + min. 1 Nichtschlüssel). 3) Beziehungen benennen. 4) Kardinalitäten bestimmen.Symbole: Rechteck = Entität · Ellipse = Attribut · PK = unterstrichen · Raute = Beziehung.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Wissen</span>
+                                        <div class="dm-row-main">Typische Kardinalitäten im Abitur</div>
+                                    </div>
+                                    <div class="dm-row-detail">1:N: Arzt → Fachabteilung · Kategorie → Hilfsmittel · Pfleger → StationM:N: Arzt ↔ Patient (behandelt) · Kunde ↔ Hilfsmittel (mietet) · Arzt ↔ Patient (Pfleger)1:1: Medikament (einzeln verpackt) → Lagerplatz</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-crane"></i></div>
+                                <h3 class="dm-section-title">SQL — DDL (Struktur-Befehle)</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Datenbank erstellen</div>
+                                    </div>
+                                    <div class="dm-row-detail">CREATE DATABASE arztpraxis;</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Tabelle mit Struktur und sinnvollen Datentypen erstellen</div>
+                                    </div>
+                                    <div class="dm-row-detail">CREATE TABLE Arzt (&nbsp;&nbsp;ArztNr INT PRIMARY KEY,&nbsp;&nbsp;Fachabteilung INT,&nbsp;&nbsp;Name VARCHAR(50),&nbsp;&nbsp;Vorname VARCHAR(50),&nbsp;&nbsp;Email VARCHAR(100));Typen: INT · VARCHAR(n) · DATE · DECIMAL(8,2)</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Spalte zu bestehender Tabelle hinzufügen</div>
+                                    </div>
+                                    <div class="dm-row-detail">ALTER TABLE mitarbeiter ADD COLUMN Anrede VARCHAR(20);ALTER TABLE Arzt ADD COLUMN Titel VARCHAR(10);</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-pencil"></i></div>
+                                <h3 class="dm-section-title">SQL — DML (Daten-Befehle)</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Datensatz einfügen (INSERT)</div>
+                                    </div>
+                                    <div class="dm-row-detail">INSERT INTO patient (p_id, nachname, geburtsdatum)VALUES (1, 'Meier', '2000-10-05');Spaltenreihenfolge = VALUES-Reihenfolge. Strings in einfachen Hochkommas.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2022</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Datensatz ändern (UPDATE) — WHERE nicht vergessen!</div>
+                                    </div>
+                                    <div class="dm-row-detail">UPDATE Arzt SET Name = 'Theiss'WHERE Name = 'Schmidt' AND Vorname = 'Roland';UPDATE mitarbeiter SET Bruttogehalt = 3100WHERE Name = 'Calogero';⚠️ Ohne WHERE: alle Datensätze geändert!</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">Datensatz löschen (DELETE) — WHERE nicht vergessen!</div>
+                                    </div>
+                                    <div class="dm-row-detail">DELETE FROM mitarbeiter WHERE Name = 'Hasenbein';⚠️ Ohne WHERE: gesamte Tabelle wird geleert!</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-section">
+                            <div class="dm-section-head">
+                                <div class="dm-section-icon"><i class="ph ph-magnifying-glass"></i></div>
+                                <h3 class="dm-section-title">SQL — SELECT-Abfragen</h3>
+                            </div>
+                            <div class="dm-rows">
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">SELECT mit WHERE + ORDER BY</div>
+                                    </div>
+                                    <div class="dm-row-detail">SELECT nachname, vorname FROM patientWHERE wohnort = 'Lebach' AND alter &gt;= 30ORDER BY nachname ASC;ASC = aufsteigend, DESC = absteigend.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2022</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">SELECT mit Vergleichsoperator</div>
+                                    </div>
+                                    <div class="dm-row-detail">SELECT MitarbeiterID, Name FROM mitarbeiterWHERE Bruttogehalt &lt; 2800;</div>
+                                    <div class="dm-chips"><span class="dm-chip">2021</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">SQL</span>
+                                        <div class="dm-row-main">JOIN — Tabellen verknüpfen (2025 neu)</div>
+                                    </div>
+                                    <div class="dm-row-detail">SELECT a.Name, a.Vorname, f.BezeichnungFROM Arzt aJOIN Fachabteilung f ON a.Fachabteilung = f.Abt_ID;Ergebnis: Schmidt Roland Orthopädie | Meier Sabine Innere Medizin | ...</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                                <div class="dm-row">
+                                    <div class="dm-row-top">
+                                        <span class="dm-tag">Erläutern</span>
+                                        <div class="dm-row-main">AND vs. OR in WHERE-Klausel</div>
+                                    </div>
+                                    <div class="dm-row-detail">AND: beide Bedingungen müssen zutreffen → engere Ergebnismenge, weniger Treffer.OR: mindestens eine Bedingung muss zutreffen → weitere Ergebnismenge, mehr Treffer.</div>
+                                    <div class="dm-chips"><span class="dm-chip">2025</span></div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="dm-tip">
+                            <i class="ph ph-lightbulb dm-tip-icon"></i>
+                            <div class="dm-tip-text">
+                                Lernstrategie Aufgabe 4: ERM-Modellieren kommt immer (ca. 10 Punkte!) — Symbole und Kardinalitäten (1:N, M:N, 1:1) sicher beherrschen. SQL auswendig können: INSERT INTO … VALUES · UPDATE … SET … WHERE · DELETE FROM … WHERE · ALTER TABLE … ADD COLUMN. WHERE bei UPDATE und DELETE niemals vergessen! JOIN ist seit 2025 neu — wahrscheinlich auch 2026 gefragt.
+                            </div>
+                        </div>
+
+                        <a href="thema_4.html" class="dm-quiz-link" style="margin-top: 2rem;">
+                            <i class="ph-fill ph-play-circle"></i>
+                            Quiz zu Thema 4 starten
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- end dm-container -->
+
+        <div
+            style="text-align:center; padding: 2rem 0; color: var(--text-muted); font-size: 0.8rem; font-family: monospace;">
+            Analyse basiert auf Abi 2021 · 2022 · 2025 | G-Kurs Wirtschaftsinformatik Saarland
+        </div>
+
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleTaskCard(header) {
+            const card = header.parentElement;
+            card.classList.toggle('open');
+        }
+    </script>
+</body>
+
+</html>

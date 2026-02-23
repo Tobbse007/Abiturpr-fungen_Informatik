@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: HTML & CSS | AbiQuiz</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-color: #4361ee;
+        }
+
+        .card::before {
+            background: var(--accent-color);
+        }
+
+        .card-tag {
+            color: var(--accent-color);
+        }
+
+        .quiz-header h1 {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+
+<body data-topic="2">
+    <div class="glow-bg"></div>
+
+    <header class="app-header" style="padding-top: 0; padding-bottom: 2rem;">
+        <div class="header-inner">
+            <div class="branding">
+                <i class="ph-fill ph-student"></i>
+                <h1>Abi<span>Quiz</span></h1>
+            </div>
+
+            <nav class="global-nav">
+                <a href="index.html" class="nav-link active">
+                    <i class="ph-fill ph-cards"></i>
+                    <span>Themen & Quiz</span>
+                </a>
+                <a href="mindmap.html" class="nav-link">
+                    <i class="ph-fill ph-share-network"></i>
+                    <span>Visuelle Mindmap</span>
+                </a>
+                <a href="analyse.html" class="nav-link">
+                    <i class="ph-fill ph-list-magnifying-glass"></i>
+                    <span>Detailanalyse</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2rem;">
+            <div class="score-badge" style="color: var(--accent-color); border-color: rgba(67, 97, 238, 0.3);">
+                <i class="ph-fill ph-trophy"></i>
+                <span id="topic-score">0 / 0</span>
+            </div>
+        </div>
+        <header class="quiz-header">
+            <h1>Webseitengestaltung</h1>
+            <p>HTML Tags, CSS Selektoren & Maßeinheiten</p>
+        </header>
+
+        <div class="intro-box">
+            <i class="ph-fill ph-lightbulb" style="color: var(--accent-color);"></i>
+            <p>Tipp: CSS Tabellenregeln (border, collapse, padding) kommen fast jedes Jahr vor!</p>
+        </div>
+
+        <div id="quiz-progress" class="quiz-progress-container" style="display: none;">
+            <div class="quiz-progress-text">
+                <span id="progress-label">Frage 1 von X</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div id="progress-fill" class="quiz-progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="flashcards">
+
+            <!-- HTML Grundlagen -->
+            <div class="card" id="q_2_1">
+                <span class="card-tag">HTML vs. CSS</span>
+                <div class="card-question">Welchen Vorteil hat die strikte Trennung von HTML und CSS?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Sie macht die Ladegeschwindigkeit extrem
+                        langsam.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Designänderungen (CSS)
+                        sind zentral möglich, ohne den Code (HTML) anzupassen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es hat keinen echten Vorteil, ist nur wegen
+                        alten Browsern so.</button>
+                    <button class="option-btn" onclick="selectOption(this)">HTML kann dadurch auch Datenbanken
+                        ansteuern.</button>
+                </div>
+                <div class="card-answer">
+                    <p>HTML ist für die <strong>Struktur und den Inhalt</strong> da (Tags definieren die Bedeutung). CSS
+                        kümmert sich um das <strong>Design und Layout</strong>. Die Vorteile:<br>
+                        1. Zentrales Styling (eine CSS-Änderung gilt für alle HTML-Seiten).<br>
+                        2. Die HTML-Dateien bleiben schlank und übersichtlich.<br>
+                        3. Das Design lässt sich flexibel austauschen, ohne den HTML-Inhalt anzufassen.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_2">
+                <span class="card-tag">HTML Tags</span>
+                <div class="card-question">Was ist der Unterschied zwischen Block- und Inline-Elementen?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Block hat eine Rahmenlinie, Inline-Elemente
+                        sind unsichtbar.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Block-Elemente erzeugen
+                        einen Umbruch (volle Breite), Inline-Elemente nicht.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Inline-Elemente nehmen die volle Breite ein,
+                        Block-Elemente fließen umeinander.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es gibt keinen Unterschied, die Browser
+                        entscheiden das zufällig.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Block-Elemente (z.B. div, h1, p):</strong> Nehmen die volle zur Verfügung stehende Breite
+                        ein und erzeugen automatisch einen Zeilenumbruch. <br>
+                        <strong>Inline-Elemente (z.B. span, a, img):</strong> Nehmen nur so viel Platz ein, wie ihr
+                        Inhalt benötigt. Sie erzeugen keinen Zeilenumbruch.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CSS Selektoren & Einbindung -->
+            <div class="card" id="q_2_3">
+                <span class="card-tag">CSS Syntax</span>
+                <div class="card-question">Was bedeuten in CSS die Begriffe Selektor, Attribut und Attributwert?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Selektor = Ziel,
+                        Attribut = Eigenschaft (color), Wert = Einstellung (red)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Selektor = Einstellung (red), Attribut =
+                        Ziel, Wert = Eigenschaft</button>
+                    <button class="option-btn" onclick="selectOption(this)">Selektor = HTML-Tag, Attribut = CSS-Link,
+                        Wert = Font-Size</button>
+                    <button class="option-btn" onclick="selectOption(this)">Diese Begriffe existieren nur in HTML, nicht
+                        in CSS.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Selektor:</strong> Gibt an, WELCHES HTML-Element gestylt wird (z.B. <code>h1</code>,
+                        <code>.klasse</code>, <code>#id</code>).<br>
+                        <strong>Attribut:</strong> Die CSS-Eigenschaft, die verändert wird (z.B. <code>color</code>,
+                        <code>margin</code>).<br>
+                        <strong>Attributwert:</strong> Die konkrete Einstellung (z.B. <code>red</code>,
+                        <code>20px</code>).<br>
+                        Struktur: <code>selektor { attribut: wert; }</code>
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_4">
+                <span class="card-tag">CSS Selektoren</span>
+                <div class="card-question">Wo liegt der Unterschied zwischen dem Klassen-Selektor (.) und dem
+                    ID-Selektor (#)?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Klassen haben höhere Spezifität als
+                        IDs.</button>
+                    <button class="option-btn" onclick="selectOption(this)">IDs (.id) und Klassen (#class) werden im CSS
+                        identisch behandelt.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Klassen sind mehrfach
+                        pro Seite nutzbar, IDs sind einmalig (unique).</button>
+                    <button class="option-btn" onclick="selectOption(this)">CSS-IDs werden in HTML mit "class="
+                        eingebunden.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Klassen (.):</strong> Können auf einer HTML-Seite für mehrere Elemente gleichzeitig
+                        verwendet werden.<br>
+                        <strong>IDs (#):</strong> Dürfen pro Seite nur exakt EINMAL vorkommen. Sie sind eindeutige
+                        Identifikatoren.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_5">
+                <span class="card-tag">CSS Einbindung</span>
+                <div class="card-question">Welches ist die beste und wartbarste Art, CSS in HTML einzubinden?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Inline (style-Attribut direkt im
+                        HTML-Tag)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Intern (&lt;style&gt; Block im Head der
+                        Seite)</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Extern (&lt;link
+                        href="style.css" rel="stylesheet"&gt;)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Über den Body-Tag mit class="css"</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Extern (.css-Datei):</strong> Einbindung im <code>&lt;head&gt;</code> per
+                        <code>&lt;link href="style.css" rel="stylesheet"&gt;</code> (beste Wartbarkeit). Inline hat zwar
+                        die höchste Priorität, skaliert aber sehr schlecht für ganze Webseiten.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_6">
+                <span class="card-tag">CSS Maßeinheiten</span>
+                <div class="card-question">Was ist der Vor-/Nachteil relativer Maßeinheiten (%, em, rem, vw) gegenüber
+                    absoluten (px)?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Relative Einheiten werden von modernen
+                        Browsern nicht unterstützt.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Relative passen sich
+                        flexibel (Responsive) & barrierefrei an die Screengröße an.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Pixel (px) passen sich auf Handys
+                        automatisch perfekt an, em/rem sind statisch.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Prozentwerte sind nur für Texte, nicht für
+                        Breiten erlaubt.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Absolute Einheiten (px):</strong> Haben eine feste Größe unabhängig vom Ausgabegerät.<br>
+                        <strong>Relative Einheiten (%, em, rem, vw/vh):</strong> Skalieren dynamisch mit den
+                        Elternelementen oder der Bildschirmgröße.<br>
+                        <strong>Vorteil im Responsive Design:</strong> Die Website passt sich automatisch an
+                        Smartphones, Tablets und Desktops an.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tabellen Klassiker -->
+            <div class="card" id="q_2_7">
+                <span class="card-tag">Code-Challenge</span>
+                <div class="card-question">Welche CSS-Deklaration verhindert doppelte Rahmenlinien bei einer
+                    HTML-Tabelle?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">table { border-style: none; }</button>
+                    <button class="option-btn" onclick="selectOption(this)">table { margin: 0; padding: 0; }</button>
+                    <button class="option-btn" onclick="selectOption(this)">table { frame: void; }</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">table { border-collapse:
+                        collapse; }</button>
+                </div>
+                <div class="card-answer">
+                    <p>Die Eigenschaft <code>border-collapse: collapse;</code> sorgt dafür, dass außen anliegende Zellen
+                        ihre Ränder verschmelzen (kollabieren) und der Rahmen nicht doppelt gezogen wird.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_8">
+                <span class="card-tag">CSS Spezifität</span>
+                <div class="card-question">Welche Priorität (Spezifität) haben CSS-Selektoren? (Niedrigste zu Höchste)
+                </div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">ID → Klasse → HTML-Tag</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">HTML-Tag → Klasse → ID →
+                        Inline-Style</button>
+                    <button class="option-btn" onclick="selectOption(this)">Inline-Style → ID → Klasse →
+                        HTML-Tag</button>
+                    <button class="option-btn" onclick="selectOption(this)">Klasse → HTML-Tag → ID</button>
+                </div>
+                <div class="card-answer">
+                    <p>Die Spezifität bestimmt, welche Regel gewinnt. <strong>Element-Tags</strong> haben die
+                        niedrigste, <strong>Klassen</strong> eine höhere, <strong>IDs</strong> eine sehr hohe und
+                        <strong>Inline-Styles</strong> die höchste Priorität.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_9">
+                <span class="card-tag">Box-Modell</span>
+                <div class="card-question">Wo liegt der Unterschied zwischen Padding und Margin?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Padding = Innenabstand
+                        (zum Rahmen) | Margin = Außenabstand (zum nächsten Element)</button>
+                    <button class="option-btn" onclick="selectOption(this)">Padding = Außenabstand | Margin =
+                        Innenabstand</button>
+                    <button class="option-btn" onclick="selectOption(this)">Beide sind identisch und können beliebig
+                        getauscht werden.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Padding gilt nur für Text, Margin nur für
+                        Bilder.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Padding (Innenabstand):</strong> Abstand zwischen Inhalt und Rahmen.<br>
+                        <strong>Margin (Außenabstand):</strong> Abstand zwischen dem Rahmen und anderen Elementen.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_10">
+                <span class="card-tag">Relative Maße</span>
+                <div class="card-question">Was ist der Vorteil von 'rem' gegenüber 'px' in der Webgestaltung?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">'rem' ist schneller zu laden als
+                        'px'.</button>
+                    <button class="option-btn" onclick="selectOption(this)">'rem' funktioniert nur auf
+                        Apple-Geräten.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">'rem' skaliert mit der
+                        globalen Browser-Schriftgröße (Barrierefreiheit).</button>
+                    <button class="option-btn" onclick="selectOption(this)">'rem' ist eine absolute Einheit für
+                        Fotos.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>rem (Root em)</strong> bezieht sich auf die Schriftgröße des Root-Elements (html). Wenn
+                        ein Nutzer seine Browser-Schriftgröße ändert, skalieren rem-Werte mit, was die Barrierefreiheit
+                        verbessert.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_2_11">
+                <span class="card-tag">Hyperlinks</span>
+                <div class="card-question">Wie öffnest du einen Link zwingend in einem neuen Tab/Fenster?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">target="_new"</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">target="_blank"</button>
+                    <button class="option-btn" onclick="selectOption(this)">window="open"</button>
+                    <button class="option-btn" onclick="selectOption(this)">href="external"</button>
+                </div>
+                <div class="card-answer">
+                    <p>Das Attribut <strong>target="_blank"</strong> im <code>&lt;a&gt;</code>-Tag sorgt dafür, dass der
+                        Link in einem neuen Browsertab geöffnet wird.</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

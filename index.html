@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abi Informatik - Quiz Master</title>
+    <meta name="description" content="Interaktives Quiz zur Vorbereitung auf das Informatik Abitur.">
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="glow-bg"></div>
+
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="branding">
+                <i class="ph-fill ph-student"></i>
+                <h1>Abi<span>Quiz</span></h1>
+            </div>
+            <p class="subtitle">Interaktives Training für dein Informatik-Abitur</p>
+
+            <nav class="global-nav">
+                <a href="index.html" class="nav-link active">
+                    <i class="ph-fill ph-cards"></i>
+                    <span>Themen & Quiz</span>
+                </a>
+                <a href="mindmap.html" class="nav-link">
+                    <i class="ph-fill ph-share-network"></i>
+                    <span>Visuelle Mindmap</span>
+                </a>
+                <a href="analyse.html" class="nav-link">
+                    <i class="ph-fill ph-list-magnifying-glass"></i>
+                    <span>Detailanalyse</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="global-score-container">
+            <div class="global-score-title">Dein Gesamt-Score</div>
+            <div class="global-score-value"><span id="global-score">0</span> <span>Punkte</span></div>
+        </div>
+
+        <div class="intro-box">
+            <i class="ph-fill ph-info"></i>
+            <p>Wähle ein Themengebiet, um die Quiz-Fragen zu starten. Klicke auf die Ordner, um die Unterthemen
+                aufzuklappen!</p>
+        </div>
+
+        <div class="accordion-container">
+
+            <!-- THEMA 1 -->
+            <div class="accordion-item" style="--accent-color: #fca311;">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="acc-title">
+                        <span class="acc-num">01</span>
+                        <div class="acc-text">
+                            <h3>Rechtliche & technische Aspekte</h3>
+                            <p>Urheberrecht, KUG, DSGVO, Bildberechnung</p>
+                        </div>
+                    </div>
+                    <i class="ph ph-caret-down acc-icon"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="acc-inner">
+                        <div class="sub-list">
+                            <a href="thema_1.html#urheberrecht" class="sub-item">
+                                <i class="ph ph-camera"></i>
+                                <span>Urheberrecht & KUG</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_1.html#cc" class="sub-item">
+                                <i class="ph ph-copyright"></i>
+                                <span>Creative Commons</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_1.html#dsgvo" class="sub-item">
+                                <i class="ph ph-lock-key"></i>
+                                <span>DSGVO & Datenschutz</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_1.html#technik" class="sub-item">
+                                <i class="ph ph-calculator"></i>
+                                <span>Speicher & Farbtiefe (Berechnung)</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                        </div>
+                        <a href="thema_1.html" class="start-btn">Alle Fragen (01) starten <i class="ph ph-play"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THEMA 2 -->
+            <div class="accordion-item" style="--accent-color: #4361ee;">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="acc-title">
+                        <span class="acc-num">02</span>
+                        <div class="acc-text">
+                            <h3>Webseitengestaltung (HTML/CSS)</h3>
+                            <p>Struktur, Tags, Selektoren, Maßeinheiten</p>
+                        </div>
+                    </div>
+                    <i class="ph ph-caret-down acc-icon"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="acc-inner">
+                        <div class="sub-list">
+                            <a href="thema_2.html#html" class="sub-item">
+                                <i class="ph ph-file-html"></i>
+                                <span>HTML Grundlagen</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_2.html#css" class="sub-item">
+                                <i class="ph ph-paint-brush"></i>
+                                <span>CSS Selektoren & Regeln</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_2.html#einbindung" class="sub-item">
+                                <i class="ph ph-link"></i>
+                                <span>CSS Einbindung & Maße</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                        </div>
+                        <a href="thema_2.html" class="start-btn" style="--btn-color: #4361ee">Alle Fragen (02) starten
+                            <i class="ph ph-play"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THEMA 3 -->
+            <div class="accordion-item" style="--accent-color: #4cc9f0;">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="acc-title">
+                        <span class="acc-num">03</span>
+                        <div class="acc-text">
+                            <h3>PAP & JavaScript</h3>
+                            <p>Ablaufpläne, DOM, Variablen, Kontrollstrukturen</p>
+                        </div>
+                    </div>
+                    <i class="ph ph-caret-down acc-icon"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="acc-inner">
+                        <div class="sub-list">
+                            <a href="thema_3.html#pap" class="sub-item">
+                                <i class="ph ph-git-merge"></i>
+                                <span>Programmablaufplan (PAP)</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_3.html#js-basics" class="sub-item">
+                                <i class="ph ph-code"></i>
+                                <span>JS Variablen & DOM</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_3.html#logik" class="sub-item">
+                                <i class="ph ph-arrows-merge"></i>
+                                <span>if/else & Schleifen</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                        </div>
+                        <a href="thema_3.html" class="start-btn" style="--btn-color: #4cc9f0; color: #000;">Alle Fragen
+                            (03) starten <i class="ph ph-play"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THEMA 4 -->
+            <div class="accordion-item" style="--accent-color: #f72585;">
+                <button class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="acc-title">
+                        <span class="acc-num">04</span>
+                        <div class="acc-text">
+                            <h3>Datenbanken (ERM & SQL)</h3>
+                            <p>Entities, DDL, DML, SELECT-Abfragen</p>
+                        </div>
+                    </div>
+                    <i class="ph ph-caret-down acc-icon"></i>
+                </button>
+                <div class="accordion-content">
+                    <div class="acc-inner">
+                        <div class="sub-list">
+                            <a href="thema_4.html#erm" class="sub-item">
+                                <i class="ph ph-database"></i>
+                                <span>ERM & Beziehungsmodelle</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_4.html#ddl" class="sub-item">
+                                <i class="ph ph-table"></i>
+                                <span>SQL: DDL (Struktur)</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                            <a href="thema_4.html#dml" class="sub-item">
+                                <i class="ph ph-pencil-simple"></i>
+                                <span>SQL: DML & SELECT</span>
+                                <i class="ph ph-arrow-right arrow"></i>
+                            </a>
+                        </div>
+                        <a href="thema_4.html" class="start-btn" style="--btn-color: #f72585">Alle Fragen (04) starten
+                            <i class="ph ph-play"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

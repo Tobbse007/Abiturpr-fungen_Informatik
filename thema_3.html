@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: PAP & JavaScript | AbiQuiz</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --accent-color: #4cc9f0;
+        }
+
+        .card::before {
+            background: var(--accent-color);
+        }
+
+        .card-tag {
+            color: var(--accent-color);
+        }
+
+        .quiz-header h1 {
+            color: var(--accent-color);
+        }
+
+        .show-answer-btn {
+            color: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body data-topic="3">
+    <div class="glow-bg"></div>
+
+    <header class="app-header" style="padding-top: 0; padding-bottom: 2rem;">
+        <div class="header-inner">
+            <div class="branding">
+                <i class="ph-fill ph-student"></i>
+                <h1>Abi<span>Quiz</span></h1>
+            </div>
+
+            <nav class="global-nav">
+                <a href="index.html" class="nav-link active">
+                    <i class="ph-fill ph-cards"></i>
+                    <span>Themen & Quiz</span>
+                </a>
+                <a href="mindmap.html" class="nav-link">
+                    <i class="ph-fill ph-share-network"></i>
+                    <span>Visuelle Mindmap</span>
+                </a>
+                <a href="analyse.html" class="nav-link">
+                    <i class="ph-fill ph-list-magnifying-glass"></i>
+                    <span>Detailanalyse</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div style="display: flex; justify-content: flex-end; align-items: center; margin-bottom: 2rem;">
+            <div class="score-badge" style="color: #4cc9f0; border-color: rgba(76, 201, 240, 0.3);">
+                <i class="ph-fill ph-trophy"></i>
+                <span id="topic-score">0 / 0</span>
+            </div>
+        </div>
+
+        <header class="quiz-header">
+            <h1>PAP & JavaScript</h1>
+            <p>Ablaufpläne, DOM-Zugriffe, Variablen & Kontrollstrukturen</p>
+        </header>
+
+        <div class="intro-box">
+            <i class="ph-fill ph-lightbulb"></i>
+            <p>Tipp: Versuch die Frage erst im Kopf zu beantworten, bevor du eine Option wählst. Klicke die richtige
+                Antwort an!</p>
+        </div>
+
+        <div id="quiz-progress" class="quiz-progress-container" style="display: none;">
+            <div class="quiz-progress-text">
+                <span id="progress-label">Frage 1 von X</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="quiz-progress-bar">
+                <div id="progress-fill" class="quiz-progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="flashcards">
+
+            <!-- PAP -->
+            <div class="card" id="q_3_1">
+                <span class="card-tag">PAP Symbole</span>
+                <div class="card-question">Was bedeuten das Oval, das Parallelogramm, das Rechteck und die Raute in
+                    einem Programmablaufplan?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Oval: Ende, Parallelogramm: Start, Rechteck:
+                        Bedingung, Raute: Ausgabe</button>
+                    <button class="option-btn" onclick="selectOption(this)">Oval: Fehler, Parallelogramm: Datenbank,
+                        Rechteck: Variable, Raute: Schleife</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Oval: Start/Ende,
+                        Parallelogramm: Ein/Ausgabe, Rechteck: Zuweisung, Raute: Bedingung</button>
+                    <button class="option-btn" onclick="selectOption(this)">Oval: Berechnung, Parallelogramm: Schleife,
+                        Rechteck: Start, Raute: Ausgabe</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Oval:</strong> Start / Ende des Programms.<br>
+                        <strong>Parallelogramm:</strong> Ein- oder Ausgabe (z.B. "Eingabe Alter", "Ausgabe Preis").<br>
+                        <strong>Rechteck:</strong> Verarbeitung / Zuweisung / Berechnung (z.B. "MwSt = Preis *
+                        0.19").<br>
+                        <strong>Raute:</strong> Bedingung (Verzweigung, if/else) mit Ja/Nein-Ästen.
+                    </p>
+                </div>
+            </div>
+
+            <!-- JS Basics -->
+            <div class="card" id="q_3_2">
+                <span class="card-tag">Datentypen</span>
+                <div class="card-question">Welchen Datentyp haben die Variablen, die mit <code>var a = 0;</code> und
+                    <code>var b = "";</code> deklariert werden?
+                </div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">a = Boolean, b = Object</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">a = Number, b =
+                        String</button>
+                    <button class="option-btn" onclick="selectOption(this)">a = Integer, b = Text</button>
+                    <button class="option-btn" onclick="selectOption(this)">a = Array, b = Undefined</button>
+                </div>
+                <div class="card-answer">
+                    <p><code>var a = 0;</code> → <strong>Number</strong> (Zahl).<br>
+                        <code>var b = "";</code> → <strong>String</strong> (Zeichenkette / Text).
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_3">
+                <span class="card-tag">Fehlerbehebung</span>
+                <div class="card-question">Warum ergibt <code>"12" + "15"</code> in JavaScript "1215" und nicht 27? Wie
+                    behebt man das Problem?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Plus ist kaputt in JS. Nutze die add()
+                        Funktion stattdessen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Minus rechnen funktioniert komischerweise,
+                        also "12" - "-15" nutzen.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Werte in
+                        Anführungszeichen sind Strings (Verkettung). Man muss parseInt() nutzen.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Es wird multipliziert statt addiert, nutze
+                        Math.add()</button>
+                </div>
+                <div class="card-answer">
+                    <p>Das Attribut <code>.value</code> aus HTML-Eingabefeldern liefert <strong>immer Strings</strong>.
+                        Der +-Operator bei Strings bewirkt eine Verkettung (Konkatenation), keine Addition. <br>Lösung:
+                        Du musst den String vorher in eine Zahl umwandeln, z.B. mittels <code>parseInt(wert)</code> für
+                        Ganzzahlen oder <code>parseFloat(wert)</code> für Kommazahlen.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_4">
+                <span class="card-tag">DOM-Manipulation</span>
+                <div class="card-question">Wie liest du den Wert eines Eingabefeldes mit der ID "eingabe" in eine
+                    Variable aus?</div>
+                <div class="options-grid">
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">var wert =
+                        document.getElementById("eingabe").value;</button>
+                    <button class="option-btn" onclick="selectOption(this)">var wert =
+                        input.getId("eingabe").text;</button>
+                    <button class="option-btn" onclick="selectOption(this)">var wert =
+                        document.getValue("eingabe");</button>
+                    <button class="option-btn" onclick="selectOption(this)">var wert =
+                        html.getComponent("eingabe").data;</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>var wert = document.getElementById("eingabe").value;</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_5">
+                <span class="card-tag">DOM-Manipulation</span>
+                <div class="card-question">Wie lautet der Code, um per JS einem div mit der ID "ausgabe" einen Text
+                    inklusive HTML-Tags zuzuweisen?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">document.getElementById("ausgabe").value =
+                        "Text";</button>
+                    <button class="option-btn" data-correct="true"
+                        onclick="selectOption(this)">document.getElementById("ausgabe").innerHTML = "Text
+                        &lt;br&gt;";</button>
+                    <button class="option-btn" onclick="selectOption(this)">document.applyHtml("ausgabe",
+                        "Text");</button>
+                    <button class="option-btn" onclick="selectOption(this)">document.getElementById("ausgabe").html =
+                        "Text";</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>document.getElementById("ausgabe").innerHTML = "Neuer Text &lt;br&gt; mit Umbruch";</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_6">
+                <span class="card-tag">Events</span>
+                <div class="card-question">Welches Attribut braucht ein HTML-Button, damit er beim Klicken die
+                    JS-Funktion "berechnen()" auslöst?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">onhover="berechnen();"</button>
+                    <button class="option-btn" onclick="selectOption(this)">run="berechnen();"</button>
+                    <button class="option-btn" data-correct="true"
+                        onclick="selectOption(this)">onclick="berechnen();"</button>
+                    <button class="option-btn" onclick="selectOption(this)">action="berechnen();"</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>&lt;button type="button" onclick="berechnen();"&gt;Los geht's&lt;/button&gt;</code></pre>
+                    <p>Wichtig ist das Attribut <code>onclick="funktion();"</code> und zumeist
+                        <code>type="button"</code>, damit das Formular nicht unabsichtlich abgeschickt/neu geladen wird.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kontrollstrukturen -->
+            <div class="card" id="q_3_7">
+                <span class="card-tag">if/else (Lückentext)</span>
+                <div class="card-question">Wenn "preis" >= 200, "gutschrift" = 15. Sonst "gutschrift" = 0. Wie sieht das
+                    IF-Statement aus?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">if (preis == 200) { gutschrift = 15; } else
+                        { gutschrift = 0; }</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">if (preis &gt;= 200) {
+                        gutschrift = 15; } else { gutschrift = 0; }</button>
+                    <button class="option-btn" onclick="selectOption(this)">if preis &gt;= 200 then gutschrift = 15 else
+                        gutschrift = 0</button>
+                    <button class="option-btn" onclick="selectOption(this)">if (preis &lt; 200) { gutschrift = 15; }
+                        else { gutschrift = 0; }</button>
+                </div>
+                <div class="card-answer">
+                    <pre><code>if (gesamtpreis &gt;= 200) {
+  gutschrift = 15;
+} else {
+  gutschrift = 0;
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_8">
+                <span class="card-tag">Variablen-Scope</span>
+                <div class="card-question">Was ist eine lokale Variable in JavaScript?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">Eine Variable, die nur auf einem Computer
+                        (lokal) funktioniert.</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">Eine Variable, die
+                        innerhalb einer Funktion deklariert wurde und nur dort gültig ist.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Eine Variable, die keinen Wert (NULL)
+                        hat.</button>
+                    <button class="option-btn" onclick="selectOption(this)">Eine Variable, die im Browser-Cache
+                        gespeichert wird.</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>Lokale Variablen</strong> werden innerhalb einer Funktion (meist mit <code>var</code>
+                        oder <code>let</code>) deklariert. Sie sind „gekapselt" und von außerhalb der Funktion nicht
+                        erreichbar.</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_9">
+                <span class="card-tag">Schleifen</span>
+                <div class="card-question">Welcher Teil der for-Schleife <code>for (var i = 0; i &lt; 10; i++)</code>
+                    steuert die Erhöhung des Zählers?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">var i = 0</button>
+                    <button class="option-btn" onclick="selectOption(this)">i &lt; 10</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">i++</button>
+                    <button class="option-btn" onclick="selectOption(this)">for (...)</button>
+                </div>
+                <div class="card-answer">
+                    <p>Eine for-Schleife besteht aus: <strong>Initialisierung</strong> (i=0), <strong>Bedingung</strong>
+                        (i < 10) und <strong>Inkrementierung</strong> (i++ / Erhöhung).</p>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_10">
+                <span class="card-tag">DOM & Style</span>
+                <div class="card-question">Mit welchem Befehl blendest du ein Element per JavaScript komplett aus?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">element.style.visibility =
+                        "hidden";</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">element.style.display =
+                        "none";</button>
+                    <button class="option-btn" onclick="selectOption(this)">element.hide();</button>
+                    <button class="option-btn" onclick="selectOption(this)">element.remove = true;</button>
+                </div>
+                <div class="card-answer">
+                    <p><code>display = "none"</code> entfernt das Element aus dem Layout (kein Platzverbrauch).
+                        <code>visibility = "hidden"</code> macht es nur unsichtbar, der Platz bleibt reserviert.
+                    </p>
+                </div>
+            </div>
+
+            <div class="card" id="q_3_11">
+                <span class="card-tag">Datentypen</span>
+                <div class="card-question">Welche Funktion nutzt man, um einen String in eine Dezimalzahl (mit Komma)
+                    umzuwandeln?</div>
+                <div class="options-grid">
+                    <button class="option-btn" onclick="selectOption(this)">parseInt()</button>
+                    <button class="option-btn" data-correct="true" onclick="selectOption(this)">parseFloat()</button>
+                    <button class="option-btn" onclick="selectOption(this)">toString()</button>
+                    <button class="option-btn" onclick="selectOption(this)">toNumber()</button>
+                </div>
+                <div class="card-answer">
+                    <p><strong>parseFloat()</strong> wird verwendet, wenn die Zahl Nachkommastellen haben kann.
+                        <strong>parseInt()</strong> schneidet Nachkommastellen ab und liefert eine Ganzzahl.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
